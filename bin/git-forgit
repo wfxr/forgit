@@ -1598,7 +1598,7 @@ _forgit_worktree_add_dir() {
 }
 
 # Parse git worktree list --porcelain output and format it for display
-# Output format: [XY] /path/to/worktree (branch) 3 hours ago
+# Output format: [XY] /path/to/worktree<TAB>(branch) 3 hours ago
 #   X: '*' = current worktree, ' ' = other
 #   Y: 'L' (yellow) = locked, 'P' (yellow) = prunable, ' ' = normal
 #   When both locked and prunable, 'L' takes precedence
@@ -1634,7 +1634,7 @@ _forgit_worktree_list() {
                 [[ $worktree == "$current_worktree" ]] && current_marker="*"
                 [[ -n $prunable ]] && lock_marker="$prunable"
                 [[ -n $locked ]] && lock_marker="$locked"
-                printf "[%s%s] %s ${_cyan}(%s)${_reset} ${_gray}%s${_reset}\n" \
+                printf "[%s%s] %s\t${_cyan}(%s)${_reset} ${_gray}%s${_reset}\n" \
                     "$current_marker" "$lock_marker" "$worktree" "${branch:-HEAD}" "$relative_date"
                 ;;
         esac
@@ -1646,12 +1646,10 @@ _forgit_worktree_list_deletable() {
     _forgit_worktree_list | tail -n +2
 }
 
-# Extract worktree path from formatted line (strip ANSI codes, skip 5-char prefix '[XY] ')
-# TODO: awk '{print $1}' breaks on paths containing spaces or parentheses.
-# Consider switching _forgit_worktree_list to a tab-delimited format so we can
-# use 'cut -f1' (or awk -F'\t') for reliable path extraction.
+# Extract worktree path from formatted line (strip ANSI codes, skip 5-char prefix '[XY] ',
+# keep everything up to the tab that separates the path from the branch and date)
 _forgit_extract_worktree_path() {
-    _forgit_strip_ansi | cut -c6- | awk '{print $1}'
+    _forgit_strip_ansi | cut -c6- | cut -f1
 }
 
 # Copy worktree path to clipboard
