@@ -52,6 +52,7 @@ function test_forgit_extract_worktree_path() {
 }
 
 function provider_extract_worktree_path() {
-    bashunit::data_set '[* ] /tmp/foo (main) 3 hours ago' "/tmp/foo"
-    bashunit::data_set '[  ] /tmp/bar (feature) 1 day ago' "/tmp/bar"
+    bashunit::data_set $'[* ] /tmp/foo\t(main) 3 hours ago' "/tmp/foo"
+    bashunit::data_set $'[  ] /tmp/bar\t(feature) 1 day ago' "/tmp/bar"
+    bashunit::data_set $'[  ] /tmp/my wt (copy)\t(feature) 1 day ago' "/tmp/my wt (copy)"
 }
