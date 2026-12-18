@@ -17,34 +17,35 @@ function set_up_before_script() {
 }
 
 function test_switch_branch_creates_branch_when_it_does_not_exist() {
+    local FORGIT_SWITCH_AUTO_CREATE_BRANCH=
     _forgit_switch_branch auto-created-branch &>/dev/null
     assert_exit_code "0"
     assert_same "auto-created-branch" "$(git branch --show-current)"
 }
 
 function test_switch_branch_does_not_create_branch_when_auto_create_is_disabled() {
-    FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
+    local FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
     _forgit_switch_branch not-created-branch &>/dev/null
     assert_exit_code "128"
     assert_not_contains "not-created-branch" "$(git branch --list --format='%(refname:short)')"
 }
 
 function test_switch_branch_switches_to_existing_branch() {
-    FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
+    local FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
     _forgit_switch_branch existing-branch &>/dev/null
     assert_exit_code "0"
     assert_same "existing-branch" "$(git branch --show-current)"
 }
 
 function test_switch_branch_switches_to_existing_branch_when_auto_create_is_disabled() {
-    FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
+    local FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
     _forgit_switch_branch existing-branch &>/dev/null
     assert_exit_code "0"
     assert_same "existing-branch" "$(git branch --show-current)"
 }
 
 function test_switch_branch_creates_branch_when_requested_when_auto_create_is_disabled() {
-    FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
+    local FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
     _forgit_switch_branch -c explicitly-created-branch &>/dev/null
     assert_exit_code "0"
     assert_same "explicitly-created-branch" "$(git branch --show-current)"
