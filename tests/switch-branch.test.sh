@@ -31,7 +31,7 @@ function test_switch_branch_does_not_create_branch_when_auto_create_is_disabled(
 }
 
 function test_switch_branch_switches_to_existing_branch() {
-    local FORGIT_SWITCH_AUTO_CREATE_BRANCH=false
+    local FORGIT_SWITCH_AUTO_CREATE_BRANCH=
     _forgit_switch_branch existing-branch &>/dev/null
     assert_exit_code "0"
     assert_same "existing-branch" "$(git branch --show-current)"
