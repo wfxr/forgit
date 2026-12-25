@@ -86,7 +86,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Check format
-      uses: mfinelli/setup-shfmt@v4
+      uses: mfinelli/setup-shfmt@v5
       with:
         shfmt-version: 3.13.1
     - run: shfmt --diff .
