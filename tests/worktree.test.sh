@@ -47,3 +47,23 @@ function test_worktree_add_dir_resolves_a_relative_path_from_a_linked_worktree()
     assert_same "$MAIN_WORKTREE_ROOT/.worktrees" \
         "$(FORGIT_WORKTREE_ADD_DIR=.worktrees _forgit_worktree_add_dir)"
 }
+
+function test_worktree_list_round_trips_paths_with_spaces_and_parentheses() {
+    local linked_worktree="$MAIN_WORKTREE_ROOT/.worktrees/my wt (copy)"
+    git worktree add -q -b spaced "$linked_worktree" >/dev/null 2>&1
+
+    local actual
+    actual=$(_forgit_worktree_list | grep spaced | _forgit_extract_worktree_path)
+
+    assert_same "$linked_worktree" "$actual"
+}
+
+function test_worktree_list_round_trips_paths_containing_a_tab() {
+    local linked_worktree="$MAIN_WORKTREE_ROOT/.worktrees/my wt (copy)"$'\t'"selected"
+    git worktree add -q -b tabbed "$linked_worktree" >/dev/null 2>&1
+
+    local actual
+    actual=$(_forgit_worktree_list | grep tabbed | _forgit_extract_worktree_path)
+
+    assert_same "$linked_worktree" "$actual"
+}
